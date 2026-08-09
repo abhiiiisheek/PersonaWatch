@@ -1,0 +1,6 @@
+-r requirements.txt
+torch>=2.2
+transformers>=4.45
+accelerate>=0.30
+safetensors>=0.4
+sentencepiece>=0.2

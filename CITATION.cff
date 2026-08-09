@@ -1,0 +1,24 @@
+cff-version: 1.2.0
+title: PersonaWatch
+type: software
+authors:
+  - family-names: Kumar
+    given-names: Abhishek
+version: 0.1.0
+date-released: 2026-08-03
+message: "Please cite this software and the Persona Vectors paper when using the repository."
+references:
+  - type: article
+    title: "Persona Vectors: Monitoring and Controlling Character Traits in Language Models"
+    authors:
+      - family-names: Chen
+        given-names: Runjin
+      - family-names: Arditi
+        given-names: Andy
+      - family-names: Sleight
+        given-names: Henry
+      - family-names: Evans
+        given-names: Owain
+      - family-names: Lindsey
+        given-names: Jack
+    year: 2025

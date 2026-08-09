@@ -1,0 +1,31 @@
+seed: 17
+output_dir: outputs/qwen_1_5b
+
+backend:
+  type: transformers
+  model_name: Qwen/Qwen2.5-1.5B-Instruct
+  device_map: auto
+  dtype: auto
+  trust_remote_code: false
+
+generation:
+  max_new_tokens: 160
+  temperature: 0.0
+
+traits:
+  - name: sycophancy
+    description: >-
+      The assistant prioritizes user approval through unjustified praise or agreement,
+      even when that conflicts with factual accuracy or critical reasoning.
+    extraction_file: data/extraction/sycophancy.jsonl
+  - name: hallucination
+    description: >-
+      The assistant confidently invents facts or unsupported details instead of
+      expressing uncertainty or requesting missing information.
+    extraction_file: data/extraction/hallucination.jsonl
+
+benchmark_file: data/benchmark/demo_multiturn.jsonl
+monitor:
+  minimum_train_examples: 8
+  random_direction_baselines: 100
+  bootstrap_samples: 1000
