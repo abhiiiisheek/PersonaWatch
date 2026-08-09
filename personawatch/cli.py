@@ -91,9 +91,14 @@ def build_parser() -> argparse.ArgumentParser:
 
     add_config_command("validate-data", "Validate extraction and benchmark files", command_validate)
     add_config_command("extract-vectors", "Extract layer-wise persona vectors", command_extract)
-    add_config_command("run-benchmark", "Generate responses and projection features", command_benchmark)
+    add_config_command("run-benchmark",
+                       "Generate responses and projection features",
+                        command_benchmark
+    )
     add_config_command(
-        "make-annotation-sheet", "Create a CSV for human response annotation", command_annotation_sheet
+        "make-annotation-sheet",
+        "Create a CSV for human response annotation",
+         command_annotation_sheet
     )
     import_command = add_config_command(
         "import-annotations", "Import completed human labels", command_import_annotations
@@ -110,7 +115,8 @@ def main(argv: list[str] | None = None) -> int:
     args = parser.parse_args(argv)
     try:
         args.function(args)
-    except Exception as exc:  # concise CLI error; traceback remains available through pytest/debugger
+    except Exception as exc:
+        # concise CLI error; traceback remains available through pytest/debugger
         print(f"error: {exc}", file=sys.stderr)
         return 1
     return 0

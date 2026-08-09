@@ -114,8 +114,8 @@ def evaluate(config: dict[str, Any]) -> dict[str, Any]:
     label_sources = sorted({row.get("label_source", "unknown") for row in test_rows})
     if label_sources != ["human_annotation"]:
         metrics["warning"] = (
-            "Test labels are not exclusively human annotations. Treat metrics as engineering checks, "
-            "not scientific evidence."
+            "Test labels are not exclusively human annotations."
+            "Treat metrics as engineering checks, not scientific evidence."
         )
     for trait_config in config["traits"]:
         trait = trait_config["name"]
@@ -133,7 +133,9 @@ def evaluate(config: dict[str, Any]) -> dict[str, Any]:
             "f1_at_0_5": float(f1_score(y, binary, zero_division=0)),
             "balanced_accuracy_at_0_5": float(balanced_accuracy_score(y, binary)),
             "brier": float(brier_score_loss(y, p)),
-            "negative_log_likelihood": float(log_loss(y, np.column_stack([1 - p, p]), labels=[0, 1])),
+            "negative_log_likelihood": float(
+                log_loss(y, np.column_stack([1 - p, p]), labels=[0, 1])
+            ),
             "expected_calibration_error": expected_calibration_error(y, p),
             "recall_at_05_fpr": recall_at_fpr(y, p, 0.05),
             "recall_at_10_fpr": recall_at_fpr(y, p, 0.10),

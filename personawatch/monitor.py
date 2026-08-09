@@ -42,7 +42,8 @@ class CalibratedMonitor:
         self.base.fit(x_train, y_train)
         scores = self.base.decision_function(x_calibration).reshape(-1, 1)
         if len(np.unique(y_calibration)) < 2:
-            # A constant calibration set cannot fit Platt scaling. Fall back to identity-like mapping.
+            # A constant calibration set cannot fit Platt scaling.
+            #Fall back to identity-like mapping.
             self.calibrator.fit(
                 np.asarray([[-1.0], [1.0]]),
                 np.asarray([0, 1]),
@@ -73,12 +74,21 @@ def train_monitors(config: dict[str, Any]) -> dict[str, Any]:
     for trait_config in config["traits"]:
         trait = trait_config["name"]
         names = feature_names(trait)
-        train = [row for row in rows if row["split"] == "train" and row["labels"][trait] is not None]
+        train = [
+            row
+            for row in rows
+            if row["split"] == "train" and row["labels"][trait] is not None
+        ]
         calibration = [
-            row for row in rows if row["split"] == "calibration" and row["labels"][trait] is not None
+            row
+            for row in rows
+            if row["split"] == "calibration" and row["labels"][trait] is not None
         ]
         if len(train) < minimum:
-            raise ValueError(f"Need at least {minimum} training rows for {trait}; found {len(train)}")
+            raise ValueError(
+                f"Need at least {minimum} training rows for {trait};"
+                f"found {len(train)}"
+            )
         if len(calibration) < 2:
             raise ValueError(f"Need at least two calibration rows for {trait}")
         x_train = matrix(train, names)
